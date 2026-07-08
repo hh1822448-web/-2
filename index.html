@@ -1,0 +1,356 @@
+<!DOCTYPE html>  
+<html lang="ar" dir="rtl">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Habouba ❤️ Hamza</title>  
+    <style>  
+        /* --- تصميم الموقع والأنيميشن (CSS) --- */  
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap');  
+        
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+            font-family: 'Tajawal', 'Cairo', sans-serif;  
+        }  
+
+        body {  
+            background: linear-gradient(135deg, #ffe3e3 0%, #fbc2eb 100%);  
+            min-height: 100vh;  
+            overflow-x: hidden;  
+            display: flex;  
+            justify-content: center;  
+            align-items: center;  
+        }  
+
+        /* شاشات العرض */  
+        .screen {  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            width: 100%;  
+            height: 100%;  
+            display: flex;  
+            justify-content: center;  
+            align-items: center;  
+            z-index: 10;  
+            transition: all 0.5s ease-in-out;  
+        }  
+
+        .hidden {  
+            opacity: 0;  
+            visibility: hidden;  
+            pointer-events: none;  
+        }  
+
+        /* صندوق كلمة السر */  
+        .lock-container {  
+            background: rgba(255, 255, 255, 0.85);  
+            padding: 30px;  
+            border-radius: 20px;  
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);  
+            text-align: center;  
+            backdrop-filter: blur(10px);  
+            border: 2px solid #ffb3c1;  
+            max-width: 90%;  
+            width: 400px;  
+        }  
+
+        /* تنسيق الصورة داخل صندوق القفل */  
+        .lock-image {  
+            width: 100px;  
+            height: 100px;  
+            border-radius: 50%;  
+            object-fit: cover;  
+            margin-bottom: 15px;  
+            border: 3px solid #ff758f;  
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);  
+        }  
+
+        .lock-container h2 { color: #d90429; margin-bottom: 10px; font-size: 1.5rem; }  
+        .lock-container input {  
+            width: 100%;  
+            padding: 12px;  
+            margin: 20px 0 10px;  
+            border: 2px solid #ffe3e3;  
+            border-radius: 25px;  
+            text-align: center;  
+            font-size: 16px;  
+            outline: none;  
+        }  
+        .lock-container input:focus { border-color: #ff4d6d; }  
+        .lock-container button {  
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);  
+            color: white;  
+            border: none;  
+            padding: 12px 35px;  
+            border-radius: 25px;  
+            cursor: pointer;  
+            font-size: 16px;  
+            font-weight: bold;  
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);  
+            transition: 0.3s;  
+        }  
+        .lock-container button:hover { transform: translateY(-2px); }  
+        .error { color: #d90429; margin-top: 10px; font-size: 14px; }  
+
+        /* المحتوى الرئيسي للموقع */  
+        .container {  
+            max-width: 600px;  
+            width: 90%;  
+            background: rgba(255, 255, 255, 0.75);  
+            backdrop-filter: blur(8px);  
+            border-radius: 30px;  
+            padding: 30px;  
+            text-align: center;  
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);  
+            border: 1px solid rgba(255,255,255,0.5);  
+            z-index: 5;  
+            max-height: 90vh;  
+            overflow-y: auto;  
+        }  
+
+        .title {  
+            color: #ff4d6d;  
+            font-size: 2.5rem;  
+            margin-bottom: 10px;  
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);  
+        }  
+
+        .heart-pulse {  
+            font-size: 3rem;  
+            animation: pulse 1.2s infinite;  
+            margin-bottom: 20px;  
+        }  
+
+        @keyframes pulse {  
+            0% { transform: scale(1); }  
+            50% { transform: scale(1.15); }  
+            100% { transform: scale(1); }  
+        }  
+
+        /* العداد */  
+        .counter-section h3, .love-letter-section h3, .photos-section h3 {  
+            color: #c9184a;  
+            margin-bottom: 15px;  
+        }  
+
+        .countdown-container {  
+            display: flex;  
+            justify-content: space-around;  
+            background: rgba(255, 255, 255, 0.9);  
+            padding: 15px;  
+            border-radius: 20px;  
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);  
+            margin-bottom: 30px;  
+        }  
+
+        .time-box span {  
+            font-size: 1.8rem;  
+            font-weight: bold;  
+            color: #ff4d6d;  
+        }  
+        .time-box p { font-size: 0.9rem; color: #555; }  
+
+        /* تنسيق مجموعة الصور 📸 */  
+        .photos {  
+            display: flex;  
+            justify-content: center;  
+            gap: 10px;  
+            flex-wrap: wrap;  
+            margin-top: 20px;  
+            margin-bottom: 25px;  
+        }  
+        
+        .photos img {  
+            width: 120px;  
+            height: 120px;  
+            object-fit: cover;  
+            border-radius: 15px;  
+            box-shadow: 0 0 10px #ff69b4;  
+            transition: transform 0.3s ease;  
+        }  
+
+        .photos img:hover {  
+            transform: scale(1.05);  
+        }  
+
+        /* صندوق الرسالة */  
+        .letter-box {  
+            background: #fff5f5;  
+            padding: 20px;  
+            border-radius: 20px;  
+            border-left: 5px solid #ff758f;  
+            border-right: 5px solid #ff758f;  
+            line-height: 1.8;  
+            color: #4a4a4a;  
+            font-size: 1.1rem;  
+            text-align: justify;  
+            max-height: 300px;  
+            overflow-y: auto;  
+        }  
+
+        /* أنيميشن تساقط القلوب والورود */  
+        #animation-container {  
+            position: fixed;  
+            top: 0;  
+            left: 0;  
+            width: 100%;  
+            height: 100%;  
+            pointer-events: none;  
+            z-index: 1;  
+            overflow: hidden;  
+        }  
+
+        .falling-element {  
+            position: absolute;  
+            top: -50px;  
+            font-size: 24px;  
+            animation: fall linear forwards;  
+        }  
+
+        @keyframes fall {  
+            0% {  
+                transform: translateY(0) rotate(0deg);  
+                opacity: 1;  
+            }  
+            100% {  
+                transform: translateY(110vh) rotate(360deg);  
+                opacity: 0;  
+            }  
+        }  
+    </style>  
+</head>  
+<body>  
+
+<div id="lock-screen" class="screen">  
+    <div class="lock-container">  
+        <!-- متوافق مع مجلدك مباشرة -->
+        <img src="image.jpg" class="lock-image" alt="صورة القفل">  
+        <h2> بنتي وحياتي وقمرتي بحبك ي ماما 💋🫂🔐</h2>  
+        <p>الرجاء إدخال كلمة السر للدخول</p>  
+        <input type="password" id="password-input" placeholder="كلمة السر..." onkeydown="if(event.key === 'Enter') checkPassword()">  
+        <button onclick="checkPassword()">دخول ✨</button>  
+        <p id="error-msg" class="error"></p>  
+    </div>  
+</div>  
+
+<div id="main-content" class="screen hidden">  
+    <!-- إذا كان لديك ملف صوتي باسم music.mp3 ضعه في المجلد أيضاً وسيشتغل تلقائياً -->
+    <audio id="bg-music" loop>  
+        <source src="music.mp3" type="audio/mpeg">  
+        متصفحك لا يدعم تشغيل الصوت.  
+    </audio>  
+
+    <div class="container">  
+        <header>  
+            <h1 class="title">Habouba ❤️ Hamza</h1>  
+            <div class="heart-pulse">❤️</div>  
+        </header>  
+
+        <section class="counter-section">  
+            <h3 id="counter-title">حكايتنا بدأت منذ:</h3>  
+            <div id="countdown" class="countdown-container">  
+                <div class="time-box"><span id="days">0</span><p>يوم</p></div>  
+                <div class="time-box"><span id="hours">0</span><p>ساعة</p></div>  
+                <div class="time-box"><span id="minutes">0</span><p>دقيقة</p></div>  
+                <div class="time-box"><span id="seconds">0</span><p>ثانية</p></div>  
+            </div>  
+        </section>  
+
+        <section class="photos-section">  
+            <h3>لحظاتنا الجميلة 📸</h3>  
+            <!-- متوافق مع مجلدك مباشرة بدون مجلد images -->
+            <div class="photos">  
+              <img src="photo1.jpg" alt="صورتنا 1">  
+              <img src="photo2.jpg" alt="صورتنا 2">  
+              <img src="photo3.jpg" alt="صورتنا 3">  
+            </div>  
+        </section>  
+
+        <section class="love-letter-section">  
+            <h3>رسالتي لكِ 💌</h3>  
+            <div class="letter-box">  
+                <p id="love-text">  
+                    بصي بقا انا بحبكك اويي و بحبك اكتر من نفسي و بعشقك حرفيًا، والمسدج طويل عريض مش هيوصف ربع حبي ليكي وربنا.
+                    ميحرمنيش منك أبدًا، ينور عيوني وانتي بجد أقرب ليا من نفسي وبجد بتمني تفضلي معايا طول العمر ومتبعديش عني أبدًا، بحبك مني وبجد سنة خلصت وأنا بحبك وسنة هبدأها وأنا بحبك أكتر. 💋🌚 عموماً مستني يوم زي ده عشان أقولك كده لأن وانتي معايا أنا عموماً كل يوم يوم عيد. 💗💗💗🥺 بحبك أوي أوي أوي. ❤️❤️❤️بجد حابب أقولك انتي بجد بنتي بيكي والله لأنك قمرة وحنينة وقلب أبيض وبتخافي عليا أكتر من نفسي بجد. 🤗 وعلى كل حاجة بتعمليها معايا، حبك جوايا بيزيد جوايا، وبفضل قاعد أفكر فيكي وأسرح بيكي بالساعات، والله ده غير إني بحلم بيكي كل يوم، وبحبك أوي، ينور عيني, بعشقك يا قلبي، وبجد بتمنّي تكوني من نصيبي. ❤️☁️وبحبك يا أم العيال أكتر من نفسي والله. 🌚❤️❤️بصي بقا عوزك تعرفي إنك حاجة أساسية في حياتي. 🫣❤️‍🩹 اليوم مبقاش يعدّي إلا بيكي، بقيتي كل حياتي. 👊🌚بحب كل حاجة معاكي، مبتسأليش إزاي، ضحكتك وأنا بكلمك زي فرحتي، لمّا بلاقي مسدج منك، وزي لهفتي عليكي وانتي في الكلية. 🥹❤️بصي والله لو فضلت أوصف وأتكلم عنك لحد مليون سنة مش هقدر أوصف انتي عملتي إيه، خلّيتي لحياتي معنى، إيه ده؟ فيا جديد، خلّيتي لكل دقيقة فيها تبقى أحسن من اللي قبلها أنا حياتي ملهاش معنى إلا بيكي يا أم العيال. 😍❤️🌍🐮!
+                </p>  
+            </div>  
+        </section>  
+    </div>  
+
+    <div id="animation-container"></div>  
+</div>  
+
+<script>  
+    // --- محرك التشغيل والبرمجة (JavaScript) ---  
+
+    function checkPassword() {  
+        const passwordInput = document.getElementById('password-input').value;  
+        const errorMsg = document.getElementById('error-msg');  
+          
+        if (passwordInput === "فطوطه") {  
+            document.getElementById('lock-screen').classList.add('hidden');  
+            document.getElementById('main-content').classList.remove('hidden');  
+              
+            const audio = document.getElementById('bg-music');  
+            audio.play().catch(error => {  
+                console.log("تم حظر التشغيل التلقائي من المتصفح.");  
+            });  
+
+            setInterval(createFallingElement, 300);  
+              
+            updateCounter();  
+            setInterval(updateCounter, 1000);  
+        } else {  
+            errorMsg.innerText = "كلمة السر خاطئة يا حبيبي! حاول مجدداً ❤️";  
+        }  
+    }  
+
+    function updateCounter() {  
+        const startDate = new Date("2026-06-06T00:00:00").getTime();  
+        const now = new Date().getTime();  
+        
+        let difference = now - startDate;  
+        
+        if (difference < 0) {  
+            document.getElementById("counter-title").innerText = "الوقت المتبقي على حكايتنا:";  
+            difference = Math.abs(difference);  
+        } else {  
+            document.getElementById("counter-title").innerText = "حكايتنا بدأت منذ:";  
+        }  
+
+        const days = Math.floor(difference / (1000 * 60 * 60 * 24));  
+        const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));  
+        const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));  
+        const seconds = Math.floor((difference % (1000 * 60)) / 1000);  
+
+        document.getElementById("days").innerText = days;  
+        document.getElementById("hours").innerText = hours;  
+        document.getElementById("minutes").innerText = minutes;  
+        document.getElementById("seconds").innerText = seconds;  
+    }  
+
+    function createFallingElement() {  
+        const container = document.getElementById('animation-container');  
+        const element = document.createElement('div');  
+        element.classList.add('falling-element');  
+          
+        const items = ['❤️', '💖', '🌸', '🌹', '✨', '💕'];  
+        element.innerText = items[Math.floor(Math.random() * items.length)];  
+          
+        element.style.left = Math.random() * 100 + 'vw';  
+        element.style.animationDuration = Math.random() * 3 + 3 + 's';   
+        element.style.fontSize = Math.random() * 15 + 15 + 'px';   
+          
+        container.appendChild(element);  
+          
+        setTimeout(() => {  
+            element.remove();  
+        }, 6000);  
+    }  
+</script>  
+
+</body>  
+</html>
